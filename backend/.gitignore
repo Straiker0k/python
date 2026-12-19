@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.venv/
+venv/
+staticfiles/
+media/
+*.log
+celerybeat-schedule*
+.pytest_cache/
+.idea/
+.vscode/

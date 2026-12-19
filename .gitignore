@@ -1,0 +1,20 @@
+# Python / виртуальные окружения
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Локальная база, секреты, кэш
+*.sqlite3
+.env
+*.log
+celerybeat-schedule*
+.pytest_cache/
+
+# Собранная статика и медиа
+staticfiles/
+media/
+
+# IDE
+.idea/
+.vscode/

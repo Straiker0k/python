@@ -1,0 +1,60 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Начало</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label='shop' %}">Сервис заказов</a>
+  &rsaquo; <a href="{% url 'admin:shop_shop_changelist' %}">Магазины</a>
+  &rsaquo; Импорт товаров
+</div>
+{% endblock %}
+
+{% block content %}
+<h1>Импорт товаров из YAML-файла</h1>
+<p>
+  Импорт выполняется асинхронно Celery-задачей <code>shop.tasks.do_import</code>.
+  Формат файла описан в <code>shop/services/import_products.py</code>.
+</p>
+
+<form method="post" style="max-width: 640px;">
+  {% csrf_token %}
+  <fieldset class="module aligned">
+    {% if form.non_field_errors %}
+      <div class="errornote">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for field in form %}
+      <div class="form-row">
+        {{ field.errors }}
+        <div>
+          {{ field.label_tag }} {{ field }}
+          {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </fieldset>
+  <div class="submit-row">
+    <input type="submit" value="Запустить импорт" class="default">
+    <a href="{% url 'admin:shop_shop_changelist' %}" class="button cancel-link">Отмена</a>
+  </div>
+</form>
+
+<h2 style="margin-top: 2em;">Магазины и файлы импорта</h2>
+<table>
+  <thead>
+    <tr><th>Магазин</th><th>Статус</th><th>Файл</th><th>URL</th></tr>
+  </thead>
+  <tbody>
+    {% for shop in shops %}
+      <tr>
+        <td>{{ shop.name }}</td>
+        <td>{{ shop.get_state_display }}</td>
+        <td>{{ shop.filename|default:"—" }}</td>
+        <td>{{ shop.url|default:"—" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4">Магазинов пока нет — импорт создаст магазин по полю <code>shop</code> из файла.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
